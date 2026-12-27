@@ -5,11 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Transforma el CAOS operativo de tu Pyme interactivo de Exponencial Gestión y Valores. Reporte inmediato de gestión y valores.">
+        content="¿Tenés un desafío en tu empresa? Exponencial conecta empresas y PyMEs con una red curada de especialistas, estructura el proyecto y coordina la ejecución de punta a punta.">
     <meta name="keywords"
-        content="gestión y valores, eficiencia operativa, consultoría industrial, optimización de procesos, gestión estratégica, diagnóstico empresarial, Kaizen, Lean Manufacturing">
-    <meta name="author" content="Exponencial Gestión y Valores">
-    <title>Exponencial | Diagnóstico de Gestión y Valores Empresariales</title>
+        content="Exponencial, plataforma de soluciones empresariales, intermediación de consultores, desafíos empresariales, red de especialistas, PyMEs, minería NOA, coordinación de proyectos, mejora continua">
+    <meta name="author" content="Exponencial Gestión &amp; Valor">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://exponencial.ar/">
+    <meta property="og:title" content="Exponencial | Conectamos Desafíos Empresariales con Especialistas">
+    <meta property="og:description"
+        content="Sistema de intermediación y coordinación que convierte desafíos empresariales en proyectos ejecutados por especialistas curados.">
+    <meta property="og:image" content="https://exponencial.ar/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Exponencial | Conectamos Desafíos Empresariales con Especialistas">
+    <meta name="twitter:description"
+        content="Publicá tu desafío o sumate como especialista. Curaduría técnica, garantía Escrow y coordinación de punta a punta.">
+    <title>Exponencial | Plataforma de Desafíos y Soluciones Empresariales</title>
 
     <!-- Favicon / Icono de la pestaña y buscadores -->
     <link rel="shortcut icon" href="favicon.ico">
@@ -3274,35 +3284,1144 @@
             }
         }
 
+        /* =========================================================
+           FASE 1 — SISTEMA VISUAL PREMIUM (DARK NAVY + GOLD + EDITORIAL)
+           ========================================================= */
+        :root {
+            --navy-deep: #070d1f;
+            --navy-mid: #0e1834;
+            --navy-surface: #132042;
+            --gold-bright: #e3c27d;
+            --gold-rich: #c8a252;
+            --gold-deep: #9c7a33;
+            --slate-band: #f1f5f9;
+        }
+
+        .icon-svg {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        /* Layout principal preparado para bandas full-width + secciones contenidas */
+        main {
+            margin-top: 76px;
+            padding: 0 0 64px 0 !important;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            min-height: calc(100vh - 76px);
+        }
+
+        #home-view {
+            gap: 0 !important;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        /* Secciones heredadas mantienen centrado limpio con espacio lateral */
+        #home-view > .section-container:not(.band-full),
+        #quiz-section,
+        #results-section {
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            margin: 36px auto 0 auto;
+        }
+
+        /* HEADER OSCURO ELEGANTE */
+        header {
+            height: 76px;
+            background: rgba(7, 13, 31, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 clamp(18px, 4vw, 56px);
+            transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        header.header-scrolled {
+            background: rgba(7, 13, 31, 0.96);
+            box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+            border-bottom-color: rgba(200, 162, 82, 0.22);
+        }
+
+        header .logo-img {
+            height: 44px;
+            width: auto;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        header .logo-text {
+            color: #ffffff;
+            font-size: 1.28rem;
+            letter-spacing: 0.4px;
+        }
+
+        header .logo-text span {
+            color: var(--gold-bright);
+            font-size: 0.62rem;
+            letter-spacing: 2.2px;
+            margin-top: 3px;
+        }
+
+        header .nav-links {
+            gap: 24px;
+            margin: 0 16px;
+        }
+
+        header .nav-link {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.1px;
+        }
+
+        header .nav-link::after {
+            background: linear-gradient(90deg, var(--gold-bright), var(--gold-rich));
+            height: 2px;
+        }
+
+        header .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .btn-header-gold {
+            background: linear-gradient(135deg, #e0be76 0%, #c59b47 100%) !important;
+            color: #070d1f !important;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 6px 18px rgba(200, 162, 82, 0.28);
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-header-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(200, 162, 82, 0.42);
+            filter: brightness(1.05);
+        }
+
+        .btn-header-ghost {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.84rem;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .btn-header-ghost:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(227, 194, 125, 0.5);
+            color: #ffffff;
+        }
+
+        header .contact-btn {
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: transparent;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        header .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+
+        header .mobile-menu-toggle {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        header .mobile-menu-toggle:hover {
+            border-color: var(--gold-bright);
+            background: rgba(227, 194, 125, 0.12);
+        }
+
+        header .hamburger-line {
+            background-color: #f8fafc;
+        }
+
+        .nav-mobile-cta-row {
+            display: none;
+        }
+
+        /* =========================================================
+           BANDAS FULL-WIDTH — FASE 1
+           ========================================================= */
+        .section-container.band-full {
+            width: 100% !important;
+            max-width: 100% !important;
+            border-radius: 0 !important;
+            border: none !important;
+            box-shadow: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            scroll-margin-top: 76px;
+        }
+
+        .band-inner {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 1. HERO OSCURO ELEGANTE */
+        .hero-dark-band {
+            background:
+                radial-gradient(ellipse 65% 55% at 82% 24%, rgba(200, 162, 82, 0.16) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 60% at 12% 85%, rgba(56, 97, 168, 0.22) 0%, transparent 70%),
+                linear-gradient(155deg, #060b1a 0%, #0b142d 52%, #111f43 100%) !important;
+            color: #f8fafc;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .hero-dark-band::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-grid-v2 {
+            display: grid;
+            grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+            gap: clamp(32px, 4.5vw, 64px);
+            align-items: center;
+            padding: clamp(48px, 6.5vw, 84px) 0 clamp(56px, 7vw, 88px) 0;
+        }
+
+        .hero-copy-col {
+            text-align: left;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(200, 162, 82, 0.12);
+            border: 1px solid rgba(227, 194, 125, 0.3);
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            margin-bottom: 22px;
+        }
+
+        .hero-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            box-shadow: 0 0 0 4px rgba(227, 194, 125, 0.2);
+        }
+
+        .hero-title-v2 {
+            font-family: var(--font-display);
+            font-size: clamp(2.15rem, 3.7vw, 3.35rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .hero-title-v2 .hero-title-accent {
+            display: block;
+            margin-top: 6px;
+            background: linear-gradient(115deg, #f3d99d 0%, #c8a252 58%, #e5c47c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle-v2 {
+            font-size: 1.07rem;
+            line-height: 1.68;
+            color: #cbd5e1;
+            max-width: 575px;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #e5c47c 0%, #c49a45 100%);
+            color: #070d1f;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 15px 28px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 12px 28px -6px rgba(200, 162, 82, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px -6px rgba(200, 162, 82, 0.58);
+            filter: brightness(1.05);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.96rem;
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            backdrop-filter: blur(8px);
+            transition: var(--transition-fast);
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(227, 194, 125, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Franja elegante de Diagnóstico Express dentro del Hero */
+        .hero-diag-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 13px 18px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 575px;
+            margin-bottom: 28px;
+        }
+
+        .hero-diag-strip-text {
+            font-size: 0.87rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+
+        .hero-diag-strip-text strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .hero-diag-trigger {
+            background: transparent;
+            border: 1px solid rgba(227, 194, 125, 0.45);
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .hero-diag-trigger:hover {
+            background: rgba(227, 194, 125, 0.15);
+            border-color: var(--gold-bright);
+            color: #ffffff;
+        }
+
+        .hero-trust-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .hero-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #94a3b8;
+        }
+
+        .hero-trust-item svg {
+            color: var(--gold-bright);
+        }
+
+        /* Columna Derecha: Tarjeta Blueprint del Sistema */
+        .hero-blueprint-card {
+            background: linear-gradient(165deg, rgba(20, 33, 66, 0.92) 0%, rgba(9, 16, 36, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 22px;
+            padding: 26px 26px 22px 26px;
+            box-shadow:
+                0 30px 60px -15px rgba(2, 6, 23, 0.65),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+            text-align: left;
+        }
+
+        .blueprint-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .blueprint-label {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .blueprint-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .blueprint-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #34d399;
+        }
+
+        .blueprint-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .blueprint-flow::before {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 26px;
+            bottom: 26px;
+            width: 1.5px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(227, 194, 125, 0.65) 50%, rgba(52, 211, 153, 0.5) 100%);
+            z-index: 0;
+        }
+
+        .blueprint-node {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            position: relative;
+            z-index: 1;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .blueprint-node:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.055);
+        }
+
+        .blueprint-node.node-core {
+            background: linear-gradient(135deg, rgba(200, 162, 82, 0.16) 0%, rgba(200, 162, 82, 0.05) 100%);
+            border-color: rgba(227, 194, 125, 0.45);
+        }
+
+        .blueprint-node.node-outcome {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.03) 100%);
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        .blueprint-node-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #0d1733;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .blueprint-node.node-core .blueprint-node-icon {
+            background: linear-gradient(135deg, #e5c47c, #c49a45);
+            border-color: transparent;
+            color: #070d1f;
+        }
+
+        .blueprint-node.node-outcome .blueprint-node-icon {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+        }
+
+        .blueprint-node-meta {
+            font-family: var(--font-display);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .blueprint-node.node-core .blueprint-node-meta {
+            color: var(--gold-bright);
+        }
+
+        .blueprint-node.node-outcome .blueprint-node-meta {
+            color: #6ee7b7;
+        }
+
+        .blueprint-node-title {
+            font-family: var(--font-display);
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 2px 0;
+        }
+
+        .blueprint-node-desc {
+            font-size: 0.79rem;
+            color: #94a3b8;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .blueprint-footer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+
+        .blueprint-metric-val {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: block;
+        }
+
+        .blueprint-metric-lbl {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* 2. EL MODELO — BANDA CLARA EDITORIAL */
+        .model-band {
+            background: #ffffff !important;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+
+        .band-section-pad {
+            padding: 76px 0;
+        }
+
+        .section-head-editorial {
+            max-width: 720px;
+            margin: 0 auto 44px auto;
+            text-align: center;
+        }
+
+        .eyebrow-editorial {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--gold-deep);
+            background: rgba(200, 162, 82, 0.12);
+            border: 1px solid rgba(200, 162, 82, 0.28);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .section-title-editorial {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.025em;
+            line-height: 1.18;
+            margin-bottom: 12px;
+        }
+
+        .section-lead-editorial {
+            font-size: 1.02rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .model-diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            position: relative;
+        }
+
+        .model-stage-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 28px 22px 24px 22px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .model-stage-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -12px rgba(11, 19, 43, 0.12);
+            border-color: rgba(200, 162, 82, 0.55);
+        }
+
+        /* Flecha conectora horizontal entre etapas (desktop) */
+        .model-stage-card:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--gold-deep);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            box-shadow: 0 2px 6px rgba(11, 19, 43, 0.08);
+        }
+
+        .model-stage-card.is-core {
+            background: linear-gradient(160deg, #0b132b 0%, #162447 100%);
+            border: 1.5px solid var(--gold-rich);
+            box-shadow: 0 22px 42px -12px rgba(11, 19, 43, 0.32);
+        }
+
+        .model-stage-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .model-stage-num {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--gold-deep);
+        }
+
+        .model-stage-card.is-core .model-stage-num {
+            color: var(--gold-bright);
+        }
+
+        .model-stage-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .model-stage-card.is-core .model-stage-icon {
+            background: linear-gradient(135deg, #e5c47c, #c49a45);
+            border-color: transparent;
+            color: #070d1f;
+        }
+
+        .model-stage-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.25;
+        }
+
+        .model-stage-card.is-core .model-stage-title {
+            color: #ffffff;
+        }
+
+        .model-stage-desc {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 18px;
+        }
+
+        .model-stage-card.is-core .model-stage-desc {
+            color: #cbd5e1;
+        }
+
+        .model-stage-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: var(--primary-blue);
+        }
+
+        .model-stage-card.is-core .model-stage-pill {
+            background: rgba(227, 194, 125, 0.16);
+            border-color: rgba(227, 194, 125, 0.35);
+            color: var(--gold-bright);
+        }
+
+        .model-manifesto-bar {
+            margin-top: 32px;
+            padding: 20px 26px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(11, 19, 43, 0.03) 0%, rgba(200, 162, 82, 0.08) 100%);
+            border: 1px solid rgba(200, 162, 82, 0.25);
+            border-left: 4px solid var(--gold-rich);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .model-manifesto-bar svg {
+            color: var(--gold-deep);
+            flex-shrink: 0;
+        }
+
+        .model-manifesto-bar p {
+            font-size: 0.94rem;
+            color: var(--primary);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* 3. CÓMO FUNCIONA — BANDA CON FLUJO DE 6 PASOS Y ACTORES */
+        .how-band {
+            background: var(--slate-band) !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        .how-timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            position: relative;
+        }
+
+        .how-card-v2 {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 26px 24px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(11, 19, 43, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            position: relative;
+        }
+
+        .how-card-v2:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -14px rgba(11, 19, 43, 0.14);
+            border-color: var(--gold-rich);
+        }
+
+        .how-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .how-step-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--primary);
+            color: var(--gold-bright);
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.5px;
+        }
+
+        .actor-pill {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .actor-empresa {
+            background: rgba(200, 162, 82, 0.14);
+            color: #8a6720;
+            border: 1px solid rgba(200, 162, 82, 0.3);
+        }
+
+        .actor-exponencial {
+            background: rgba(11, 19, 43, 0.08);
+            color: var(--primary);
+            border: 1px solid rgba(11, 19, 43, 0.16);
+        }
+
+        .actor-especialista {
+            background: rgba(16, 185, 129, 0.11);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .how-card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .how-card-title-row svg {
+            color: var(--gold-deep);
+            flex-shrink: 0;
+        }
+
+        .how-card-v2 h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .how-card-v2 p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .how-cta-bar {
+            margin-top: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-how-secondary {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1.5px solid #cbd5e1;
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 13px 22px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-fast);
+        }
+
+        .btn-how-secondary:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE FASE 1 */
+        @media (max-width: 1120px) {
+            .btn-header-ghost {
+                display: none;
+            }
+            header .nav-links {
+                gap: 16px;
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid-v2 {
+                grid-template-columns: 1fr;
+                gap: 36px;
+                padding: 44px 0 56px 0;
+            }
+            .hero-copy-col {
+                text-align: left;
+            }
+            .model-diagram-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .model-stage-card:not(:last-child)::after {
+                display: none;
+            }
+            .how-timeline-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .nav-links {
+                top: 76px;
+                background: rgba(7, 13, 31, 0.98) !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+                box-shadow: 0 24px 48px rgba(2, 6, 23, 0.55) !important;
+            }
+            header .nav-link {
+                background: rgba(255, 255, 255, 0.04) !important;
+                border: 1px solid rgba(255, 255, 255, 0.08) !important;
+                color: #f1f5f9 !important;
+            }
+            header .nav-link:hover,
+            header .nav-link:active {
+                background: rgba(200, 162, 82, 0.14) !important;
+                border-color: rgba(227, 194, 125, 0.45) !important;
+                color: var(--gold-bright) !important;
+            }
+            .nav-mobile-cta-row {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 8px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+            .nav-mobile-cta-row button {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 16px;
+            }
+            .mobile-bottom-nav {
+                background: rgba(7, 13, 31, 0.95) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+                box-shadow: 0 -6px 24px rgba(2, 6, 23, 0.35) !important;
+            }
+            .mobile-bottom-link {
+                color: #94a3b8 !important;
+            }
+            .mobile-bottom-link:hover,
+            .mobile-bottom-link.active-bottom {
+                color: var(--gold-bright) !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            main {
+                margin-top: 70px !important;
+                padding: 0 0 84px 0 !important;
+            }
+            header .nav-links {
+                top: 70px;
+            }
+            .btn-header-gold span.hide-xs {
+                display: none;
+            }
+            .btn-header-gold {
+                padding: 8px 12px;
+                font-size: 0.78rem;
+            }
+            header .contact-btn {
+                display: none;
+            }
+            .band-inner {
+                padding: 0 18px;
+            }
+            .band-section-pad {
+                padding: 52px 0;
+            }
+            .hero-grid-v2 {
+                padding: 32px 0 42px 0;
+            }
+            .hero-cta-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-diag-strip {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-diag-trigger {
+                width: 100%;
+                justify-content: center;
+            }
+            .model-diagram-grid,
+            .how-timeline-grid {
+                grid-template-columns: 1fr;
+            }
+            .model-manifesto-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 18px;
+            }
+            #home-view > .section-container:not(.band-full),
+            #quiz-section,
+            #results-section {
+                width: calc(100% - 20px);
+                margin-top: 20px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
     <!-- Header Fijo -->
-    <header>
-        <a href="#" class="logo-container" aria-label="Inicio Exponencial">
-            <img src="logo.png" alt="Exponencial Logo" class="logo-img"
-                onerror="this.src='https://via.placeholder.com/150x50?text=Exponencial';">
+    <header id="site-header">
+        <a href="#welcome-section" class="logo-container nav-link" aria-label="Inicio Exponencial">
+            <img src="Media/Logo Exponencial AC Blanco 1200x1200 PNG.png" alt="Exponencial Logo" class="logo-img"
+                onerror="this.onerror=null; this.src='logo.png';">
             <div class="logo-text">
                 EXPONENCIAL
-                <span>Gestión y Valores</span>
+                <span>Gestión &amp; Valor</span>
             </div>
         </a>
         <nav class="nav-links" id="main-nav-links">
-            <a href="#welcome-section" class="nav-link"><span class="nav-icon-mobile">🏠</span> Inicio</a>
-            <a href="#model-section" class="nav-link"><span class="nav-icon-mobile">🔄</span> El Modelo</a>
-            <a href="#how-works-section" class="nav-link"><span class="nav-icon-mobile">📋</span> Cómo Funciona</a>
-            <a href="#two-doors-section" class="nav-link"><span class="nav-icon-mobile">🚪</span> Dos Puertas</a>
-            <a href="#project-board-section" class="nav-link"><span class="nav-icon-mobile">💼</span> Desafíos Activos</a>
-            <a href="#services-section" class="nav-link"><span class="nav-icon-mobile">⚙️</span> Soluciones</a>
-            <a href="#about-section" class="nav-link"><span class="nav-icon-mobile">👥</span> Nosotros</a>
+            <a href="#model-section" class="nav-link">El Modelo</a>
+            <a href="#how-works-section" class="nav-link">Cómo Funciona</a>
+            <a href="#project-board-section" class="nav-link">Desafíos</a>
+            <a href="#services-section" class="nav-link">Soluciones</a>
+            <a href="#about-section" class="nav-link">Nosotros</a>
+            <div class="nav-mobile-cta-row">
+                <button type="button" class="btn-header-gold btn-trigger-pyme">
+                    <span>Publicar mi Desafío</span>
+                    <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <button type="button" class="btn-header-ghost btn-trigger-consultor">
+                    <span>Sumarme como Especialista</span>
+                </button>
+            </div>
         </nav>
         <div class="header-right-actions">
-            <button type="button" class="btn-cta btn-trigger-pyme" style="padding: 7px 15px; font-size: 0.8rem; background-color: var(--accent-gold); box-shadow: none; display: inline-flex; align-items: center; gap: 5px;">
-                <span>🚀 Publicar Desafío</span>
+            <button type="button" class="btn-header-ghost btn-trigger-consultor">
+                Soy Especialista
             </button>
-            <a href="#contacto" class="contact-btn" id="header-contact">Soporte</a>
+            <button type="button" class="btn-header-gold btn-trigger-pyme">
+                <span>Publicar <span class="hide-xs">Desafío</span></span>
+                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#contacto" class="contact-btn" id="header-contact" aria-label="Canales de Soporte">
+                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>Soporte</span>
+            </a>
             <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Abrir Menú de Navegación">
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
@@ -3321,193 +4440,319 @@
         <!-- CONTENEDOR VISTA HOME -->
         <div id="home-view" class="fade-in">
 
-            <!-- 1. HERO SECTION -->
-            <section id="welcome-section" class="section-container">
-                <div class="hero-layout">
-                    <span class="badge-corporate" style="background-color: rgba(197, 160, 89, 0.1); color: var(--accent-gold);">
-                        Sistema de Intermediación &amp; Coordinación Empresarial
-                    </span>
-                    <h1 class="hero-title">
-                        ¿Tenés un desafío en tu empresa? <span>Encontramos las capacidades para convertirlo en una solución.</span>
-                    </h1>
-                    
-                    <p class="hero-subtitle">
-                        Exponencial conecta empresas y PyMEs con una red curada de especialistas, formulando el desafío, seleccionando las mejores propuestas y coordinando el proyecto de punta a punta.
-                    </p>
+            <!-- 1. HERO SECTION (OSCURO ELEGANTE — 2 COLUMNAS) -->
+            <section id="welcome-section" class="section-container band-full hero-dark-band">
+                <div class="band-inner">
+                    <div class="hero-grid-v2">
+                        <!-- Columna Izquierda: Propuesta de Valor + 2 Puertas -->
+                        <div class="hero-copy-col">
+                            <div class="hero-eyebrow">
+                                <span class="hero-eyebrow-dot"></span>
+                                <span>Plataforma de Intermediación &amp; Coordinación</span>
+                            </div>
 
-                    <div class="hero-dual-actions">
-                        <button type="button" class="btn-cta btn-cta-gold btn-trigger-pyme" id="btn-hero-pyme" style="padding: 16px 34px; font-size: 1.05rem;">
-                            🚀 Publicar mi Desafío
-                        </button>
-                        <button type="button" class="btn-cta btn-cta-secondary btn-trigger-consultor" id="btn-hero-consultor" style="padding: 16px 34px; font-size: 1.05rem;">
-                            💼 Sumarme como Especialista
-                        </button>
-                    </div>
+                            <h1 class="hero-title-v2">
+                                ¿Tenés un desafío en tu empresa?
+                                <span class="hero-title-accent">Encontramos las capacidades para convertirlo en solución.</span>
+                            </h1>
 
-                    <div class="hero-trust-bar">
-                        <div class="trust-badge-item">🛡️ Curaduría Técnica Garantizada</div>
-                        <div class="trust-badge-item">⚡ Modelo a Resultado (15% Comisión)</div>
-                        <div class="trust-badge-item">🔒 Depósito en Garantía (Escrow)</div>
-                        <div class="trust-badge-item">👥 Red Multidisciplinaria de Expertos</div>
-                    </div>
+                            <p class="hero-subtitle-v2">
+                                Exponencial conecta empresas y PyMEs con una red curada de especialistas. Estructuramos tu necesidad, filtramos las mejores propuestas y coordinamos la ejecución de punta a punta.
+                            </p>
 
-                    <div class="hero-diagnostic-callout">
-                        <div class="hero-diag-text">
-                            <strong>¿No sabés exactamente qué especialista o servicio necesitás?</strong><br>
-                            Realizá nuestro diagnóstico guiado en 3 minutos para evaluar la madurez de tu empresa y convertir el resultado en un desafío concreto.
+                            <div class="hero-cta-row">
+                                <button type="button" class="btn-hero-primary btn-trigger-pyme" id="btn-hero-pyme">
+                                    <span>Publicar mi Desafío</span>
+                                    <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <button type="button" class="btn-hero-secondary btn-trigger-consultor" id="btn-hero-consultor">
+                                    <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                    <span>Sumarme como Especialista</span>
+                                </button>
+                            </div>
+
+                            <div class="hero-diag-strip">
+                                <div class="hero-diag-strip-text">
+                                    <strong>¿No sabés qué especialista necesitás?</strong> Evaluá tu empresa en 3 minutos y convertí el resultado en un desafío concreto.
+                                </div>
+                                <button type="button" class="hero-diag-trigger" id="btn-start">
+                                    <span>Diagnóstico Express</span>
+                                    <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="hero-trust-strip">
+                                <span class="hero-trust-item">
+                                    <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                                    Curaduría técnica
+                                </span>
+                                <span class="hero-trust-item">
+                                    <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                    Garantía Escrow
+                                </span>
+                                <span class="hero-trust-item">
+                                    <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 15 6-6"/><circle cx="9.5" cy="9.5" r=".5" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".5" fill="currentColor"/></svg>
+                                    15% solo por éxito
+                                </span>
+                                <span class="hero-trust-item">
+                                    <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    Red multidisciplinaria
+                                </span>
+                            </div>
                         </div>
-                        <button type="button" class="hero-diag-btn" id="btn-start">
-                            Iniciar Diagnóstico (3 min) →
-                        </button>
-                    </div>
 
-                    <div class="hero-features" style="margin-top: 36px;">
-                        <div class="feature-item">
-                            <span class="feature-icon">🎯</span>
-                            <div class="feature-title">Desafíos Claros</div>
-                            <div class="feature-desc">Convertimos problemas difusos en proyectos estructurados con alcance y metas definidas.</div>
-                        </div>
-                        <div class="feature-item">
-                            <span class="feature-icon">🔍</span>
-                            <div class="feature-title">Curaduría Rigurosa</div>
-                            <div class="feature-desc">Filtramos y evaluamos especialistas para acercarte solo propuestas idóneas y viables.</div>
-                        </div>
-                        <div class="feature-item">
-                            <span class="feature-icon">🤝</span>
-                            <div class="feature-title">Coordinación de Punta a Punta</div>
-                            <div class="feature-desc">Acompañamos el avance, aseguramos plazos y resguardamos el pago hasta el resultado.</div>
+                        <!-- Columna Derecha: Blueprint Visual del Sistema -->
+                        <div class="hero-blueprint-card" aria-label="Cómo opera el sistema Exponencial">
+                            <div class="blueprint-header">
+                                <span class="blueprint-label">Arquitectura del Sistema</span>
+                                <span class="blueprint-status">
+                                    <span class="blueprint-status-dot"></span>
+                                    Ecosistema Activo
+                                </span>
+                            </div>
+
+                            <div class="blueprint-flow">
+                                <div class="blueprint-node">
+                                    <div class="blueprint-node-icon">
+                                        <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                                    </div>
+                                    <div>
+                                        <span class="blueprint-node-meta">01 · Demanda (Empresa)</span>
+                                        <div class="blueprint-node-title">Desafío estructurado</div>
+                                        <p class="blueprint-node-desc">Necesidad concreta, objetivos y rango de presupuesto definidos.</p>
+                                    </div>
+                                </div>
+
+                                <div class="blueprint-node node-core">
+                                    <div class="blueprint-node-icon">
+                                        <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                    </div>
+                                    <div>
+                                        <span class="blueprint-node-meta">02 · Exponencial (Nexo)</span>
+                                        <div class="blueprint-node-title">Curaduría, Terna &amp; Escrow</div>
+                                        <p class="blueprint-node-desc">Validamos el alcance, filtramos propuestas y custodiamos el pago.</p>
+                                    </div>
+                                </div>
+
+                                <div class="blueprint-node">
+                                    <div class="blueprint-node-icon">
+                                        <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                                    </div>
+                                    <div>
+                                        <span class="blueprint-node-meta">03 · Oferta (Especialista)</span>
+                                        <div class="blueprint-node-title">Ejecución experta</div>
+                                        <p class="blueprint-node-desc">Consultores y firmas verificadas implementan la solución en terreno.</p>
+                                    </div>
+                                </div>
+
+                                <div class="blueprint-node node-outcome">
+                                    <div class="blueprint-node-icon">
+                                        <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                                    </div>
+                                    <div>
+                                        <span class="blueprint-node-meta">04 · Resultado</span>
+                                        <div class="blueprint-node-title">Impacto medible</div>
+                                        <p class="blueprint-node-desc">Entregables aprobados por la empresa → liberación segura de fondos.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="blueprint-footer">
+                                <div>
+                                    <span class="blueprint-metric-val">$0</span>
+                                    <span class="blueprint-metric-lbl">Publicar desafío</span>
+                                </div>
+                                <div>
+                                    <span class="blueprint-metric-val">24–48 hs</span>
+                                    <span class="blueprint-metric-lbl">Validación técnica</span>
+                                </div>
+                                <div>
+                                    <span class="blueprint-metric-val">15%</span>
+                                    <span class="blueprint-metric-lbl">Comisión al éxito</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- 2. EL MODELO EXPONENCIAL -->
-            <section id="model-section" class="section-container">
-                <div class="section-header" style="text-align: center; margin-bottom: 20px;">
-                    <span class="badge-corporate" style="background-color: rgba(58, 80, 107, 0.1); color: var(--primary);">Arquitectura del Sistema</span>
-                    <h2 style="font-size: 2.2rem; margin-top: 10px;">Exponencial Conecta Problemas con Soluciones</h2>
-                    <p class="results-subtitle" style="max-width: 680px; margin: 8px auto 0 auto;">
-                        No vendemos horas de consultoría de escritorio ni somos un directorio abierto sin filtro. Somos un sistema de intermediación y coordinación que transforma la forma de resolver desafíos empresariales.
-                    </p>
-                </div>
-
-                <div class="model-flow-grid">
-                    <!-- 1. Demanda -->
-                    <div class="model-flow-card">
-                        <span class="model-card-num">01 · Demanda</span>
-                        <span class="model-card-icon">🏢</span>
-                        <h3 class="model-card-title">Empresas &amp; PyMEs</h3>
-                        <p class="model-card-desc">
-                            Organizaciones con cuellos de botella, necesidades de crecimiento, costos desfasados o desafíos de gestión que requieren soluciones especializadas.
+            <section id="model-section" class="section-container band-full model-band">
+                <div class="band-inner band-section-pad">
+                    <div class="section-head-editorial">
+                        <span class="eyebrow-editorial">El Modelo Exponencial</span>
+                        <h2 class="section-title-editorial">Conectamos problemas empresariales con soluciones reales</h2>
+                        <p class="section-lead-editorial">
+                            No vendemos horas de consultoría de escritorio ni somos un directorio sin filtro. Articulamos un sistema de cuatro eslabones que transforma necesidades en proyectos ejecutables.
                         </p>
-                        <span class="model-card-tag">Aportan el desafío &amp; presupuesto</span>
                     </div>
 
-                    <!-- 2. Exponencial -->
-                    <div class="model-flow-card highlight">
-                        <span class="model-card-num" style="color: var(--accent-gold);">02 · Exponencial</span>
-                        <span class="model-card-icon">⚡</span>
-                        <h3 class="model-card-title">Articulador &amp; Coordinador</h3>
-                        <p class="model-card-desc">
-                            Diagnostica, traduce el problema a un proyecto viable, convoca y cura especialistas, custodia el pago en garantía y coordina la ejecución.
-                        </p>
-                        <span class="model-card-tag" style="background: rgba(197, 160, 89, 0.15); color: #8a6a24;">Curaduría &amp; Comisión 15%</span>
+                    <div class="model-diagram-grid">
+                        <!-- 01 Demanda -->
+                        <div class="model-stage-card">
+                            <div class="model-stage-top">
+                                <span class="model-stage-num">01 · Demanda</span>
+                                <div class="model-stage-icon">
+                                    <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="model-stage-title">Empresas &amp; PyMEs</h3>
+                            <p class="model-stage-desc">
+                                Organizaciones con cuellos de botella, costos desfasados o desafíos de expansión que necesitan capacidades especializadas sin sumar estructura fija.
+                            </p>
+                            <span class="model-stage-pill">Aportan el desafío y presupuesto</span>
+                        </div>
+
+                        <!-- 02 Exponencial (Core) -->
+                        <div class="model-stage-card is-core">
+                            <div class="model-stage-top">
+                                <span class="model-stage-num">02 · Exponencial</span>
+                                <div class="model-stage-icon">
+                                    <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="model-stage-title">Articulador &amp; Coordinador</h3>
+                            <p class="model-stage-desc">
+                                Diagnostica y traduce el problema en un proyecto viable, convoca y cura especialistas, resguarda los fondos en garantía y coordina el avance.
+                            </p>
+                            <span class="model-stage-pill">Curaduría · Escrow · 15% éxito</span>
+                        </div>
+
+                        <!-- 03 Oferta -->
+                        <div class="model-stage-card">
+                            <div class="model-stage-top">
+                                <span class="model-stage-num">03 · Oferta</span>
+                                <div class="model-stage-icon">
+                                    <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="model-stage-title">Red de Especialistas</h3>
+                            <p class="model-stage-desc">
+                                Consultores independientes, expertos técnicos y firmas con trayectoria verificada que postulan propuestas concretas y ejecutan la solución.
+                            </p>
+                            <span class="model-stage-pill">Aportan conocimiento y ejecución</span>
+                        </div>
+
+                        <!-- 04 Resultado -->
+                        <div class="model-stage-card">
+                            <div class="model-stage-top">
+                                <span class="model-stage-num">04 · Impacto</span>
+                                <div class="model-stage-icon">
+                                    <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                                </div>
+                            </div>
+                            <h3 class="model-stage-title">Solución Empresarial</h3>
+                            <p class="model-stage-desc">
+                                El desafío se convierte en entregables medibles: procesos ordenados, costos bajo control, equipos alineados y rentabilidad sostenible.
+                            </p>
+                            <span class="model-stage-pill">Resultados verificables</span>
+                        </div>
                     </div>
 
-                    <!-- 3. Oferta -->
-                    <div class="model-flow-card">
-                        <span class="model-card-num">03 · Oferta</span>
-                        <span class="model-card-icon">🎓</span>
-                        <h3 class="model-card-title">Red de Especialistas</h3>
-                        <p class="model-card-desc">
-                            Consultores independientes, expertos técnicos y firmas especializadas con antecedentes comprobados que aportan su conocimiento táctico.
+                    <div class="model-manifesto-bar">
+                        <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <p>
+                            <strong>¿Qué nos diferencia?</strong> Exponencial no crece sumando horas de consultoría propia, sino generando más oportunidades, conectando mejores capacidades y coordinando más proyectos exitosos.
                         </p>
-                        <span class="model-card-tag">Ejecutan la solución</span>
-                    </div>
-
-                    <!-- 4. Resultado -->
-                    <div class="model-flow-card">
-                        <span class="model-card-num">04 · Impacto</span>
-                        <span class="model-card-icon">📈</span>
-                        <h3 class="model-card-title">Solución Empresarial</h3>
-                        <p class="model-card-desc">
-                            El desafío se convierte en entregables tangibles: procesos eficientes, costos reducidos, equipos alineados y rentabilidad sostenible.
-                        </p>
-                        <span class="model-card-tag">Valor real &amp; medible</span>
                     </div>
                 </div>
             </section>
 
-            <!-- 3. CÓMO FUNCIONA (6 PASOS) -->
-            <section id="how-works-section" class="section-container">
-                <div class="section-header" style="text-align: center; margin-bottom: 20px;">
-                    <span class="badge-corporate" style="background-color: rgba(216, 27, 96, 0.1); color: var(--accent-fuchsia);">Flujo de Punta a Punta</span>
-                    <h2 style="font-size: 2.2rem; margin-top: 10px;">Cómo Funciona Exponencial en 6 Pasos</h2>
-                    <p class="results-subtitle" style="max-width: 650px; margin: 8px auto 0 auto;">
-                        Un proceso claro, predecible y seguro para transformar una necesidad difusa en una solución implementada.
-                    </p>
-                </div>
-
-                <div class="how-steps-grid">
-                    <div class="how-step-card">
-                        <div class="step-header-row">
-                            <span class="step-badge">Paso 1</span>
-                            <div class="step-icon-round">📝</div>
-                        </div>
-                        <h3 class="step-title">Publicación del Desafío</h3>
-                        <p class="step-text">La empresa registra su problema o realiza el diagnóstico guiado para clarificar qué área necesita intervención.</p>
+            <!-- 3. CÓMO FUNCIONA (6 PASOS CON ACTORES) -->
+            <section id="how-works-section" class="section-container band-full how-band">
+                <div class="band-inner band-section-pad">
+                    <div class="section-head-editorial">
+                        <span class="eyebrow-editorial">Flujo de Punta a Punta</span>
+                        <h2 class="section-title-editorial">Cómo funciona Exponencial en 6 pasos</h2>
+                        <p class="section-lead-editorial">
+                            Un recorrido claro y predecible donde cada parte sabe exactamente qué hace, qué recibe y cómo se resguarda el proyecto.
+                        </p>
                     </div>
 
-                    <div class="how-step-card">
-                        <div class="step-header-row">
-                            <span class="step-badge">Paso 2</span>
-                            <div class="step-icon-round">🎯</div>
+                    <div class="how-timeline-grid">
+                        <div class="how-card-v2">
+                            <div class="how-card-top">
+                                <span class="how-step-num">01</span>
+                                <span class="actor-pill actor-empresa">Empresa</span>
+                            </div>
+                            <div class="how-card-title-row">
+                                <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                <h3>Publicación del Desafío</h3>
+                            </div>
+                            <p>La empresa registra su necesidad sin costo o realiza el diagnóstico express para identificar qué frente requiere intervención.</p>
                         </div>
-                        <h3 class="step-title">Validación &amp; Estructuración</h3>
-                        <p class="step-text">El equipo de Exponencial revisa la necesidad, delimita el alcance y define los objetivos clave antes de convocar especialistas.</p>
+
+                        <div class="how-card-v2">
+                            <div class="how-card-top">
+                                <span class="how-step-num">02</span>
+                                <span class="actor-pill actor-exponencial">Exponencial</span>
+                            </div>
+                            <div class="how-card-title-row">
+                                <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                <h3>Validación &amp; Estructuración</h3>
+                            </div>
+                            <p>Nuestro equipo valida el caso en 24–48 hs, delimita el alcance y traduce el problema en un proyecto con entregables claros.</p>
+                        </div>
+
+                        <div class="how-card-v2">
+                            <div class="how-card-top">
+                                <span class="how-step-num">03</span>
+                                <span class="actor-pill actor-exponencial">Exponencial</span>
+                            </div>
+                            <div class="how-card-title-row">
+                                <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                <h3>Convocatoria a la Red</h3>
+                            </div>
+                            <p>Activamos a los especialistas y consultoras verificadas de la categoría correspondiente para que analicen el desafío y postulen.</p>
+                        </div>
+
+                        <div class="how-card-v2">
+                            <div class="how-card-top">
+                                <span class="how-step-num">04</span>
+                                <span class="actor-pill actor-exponencial">Exponencial</span>
+                            </div>
+                            <div class="how-card-title-row">
+                                <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                                <h3>Curaduría de Propuestas</h3>
+                            </div>
+                            <p>Filtramos técnica y económicamente las postulaciones para acercar a la empresa una terna comparable, viable y sin ruido.</p>
+                        </div>
+
+                        <div class="how-card-v2">
+                            <div class="how-card-top">
+                                <span class="how-step-num">05</span>
+                                <span class="actor-pill actor-empresa">Empresa + Escrow</span>
+                            </div>
+                            <div class="how-card-title-row">
+                                <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <h3>Selección &amp; Garantía</h3>
+                            </div>
+                            <p>La empresa elige la mejor opción y deposita los fondos en la cuenta de garantía de Exponencial antes de iniciar el trabajo.</p>
+                        </div>
+
+                        <div class="how-card-v2">
+                            <div class="how-card-top">
+                                <span class="how-step-num">06</span>
+                                <span class="actor-pill actor-especialista">Especialista + Coord.</span>
+                            </div>
+                            <div class="how-card-title-row">
+                                <svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                <h3>Ejecución &amp; Resultado</h3>
+                            </div>
+                            <p>El especialista implementa la solución con acompañamiento de Exponencial. Con el entregable aprobado, se liberan los honorarios.</p>
+                        </div>
                     </div>
 
-                    <div class="how-step-card">
-                        <div class="step-header-row">
-                            <span class="step-badge">Paso 3</span>
-                            <div class="step-icon-round">📢</div>
-                        </div>
-                        <h3 class="step-title">Convocatoria a la Red</h3>
-                        <p class="step-text">Se notifica a los especialistas y consultores curados afines al área del desafío para que analicen el caso y postulen.</p>
+                    <div class="how-cta-bar">
+                        <button type="button" class="btn-hero-primary btn-trigger-pyme">
+                            <span>Publicar mi Desafío (Sin Costo)</span>
+                            <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                        <button type="button" class="btn-how-secondary btn-trigger-consultor">
+                            <span>¿Sos especialista? Sumate a la red</span>
+                            <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
                     </div>
-
-                    <div class="how-step-card">
-                        <div class="step-header-row">
-                            <span class="step-badge">Paso 4</span>
-                            <div class="step-icon-round">⚖️</div>
-                        </div>
-                        <h3 class="step-title">Curaduría de Propuestas</h3>
-                        <p class="step-text">Exponencial filtra y analiza las cotizaciones recibidas, asegurando pertinencia técnica, plazos reales y presupuesto adecuado.</p>
-                    </div>
-
-                    <div class="how-step-card">
-                        <div class="step-header-row">
-                            <span class="step-badge">Paso 5</span>
-                            <div class="step-icon-round">🤝</div>
-                        </div>
-                        <h3 class="step-title">Selección &amp; Garantía (Escrow)</h3>
-                        <p class="step-text">La empresa elige la mejor propuesta y deposita los fondos en garantía resguardados hasta la aprobación de los entregables.</p>
-                    </div>
-
-                    <div class="how-step-card">
-                        <div class="step-header-row">
-                            <span class="step-badge">Paso 6</span>
-                            <div class="step-icon-round">🚀</div>
-                        </div>
-                        <h3 class="step-title">Ejecución Coordinada</h3>
-                        <p class="step-text">El especialista implementa la solución con seguimiento metodológico de Exponencial hasta la entrega final y el cierre exitoso.</p>
-                    </div>
-                </div>
-
-                <div style="text-align: center; margin-top: 32px;">
-                    <button type="button" class="btn-cta btn-trigger-pyme" style="padding: 13px 30px; font-size: 0.95rem;">
-                        Comenzar Ahora: Publicar mi Desafío
-                    </button>
                 </div>
             </section>
 
@@ -4402,6 +5647,7 @@
             document.querySelectorAll('.btn-trigger-pyme').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
+                    if (typeof closeMobileMenu === 'function') closeMobileMenu();
                     if (modalPyme) {
                         modalPyme.classList.add('active');
                         document.body.classList.add('no-scroll');
@@ -4412,12 +5658,23 @@
             document.querySelectorAll('.btn-trigger-consultor').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
+                    if (typeof closeMobileMenu === 'function') closeMobileMenu();
                     if (modalConsultor) {
                         modalConsultor.classList.add('active');
                         document.body.classList.add('no-scroll');
                     }
                 });
             });
+
+            // Efecto sutil de elevación en el header al hacer scroll
+            const siteHeader = document.getElementById('site-header');
+            if (siteHeader) {
+                const syncHeaderScroll = () => {
+                    siteHeader.classList.toggle('header-scrolled', window.scrollY > 20);
+                };
+                window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+                syncHeaderScroll();
+            }
 
             // Abrir modales
             if (btnOpenConsultor) {
@@ -7414,23 +8671,33 @@
     <!-- BARRA DE NAVEGACIÓN FLOTANTE INFERIOR (CELULARES) -->
     <nav class="mobile-bottom-nav" aria-label="Navegación Móvil Flotante">
         <a href="#welcome-section" class="mobile-bottom-link nav-link active-bottom">
-            <span class="mobile-bottom-icon">🏠</span>
+            <span class="mobile-bottom-icon">
+                <svg class="icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
             <span class="mobile-bottom-label">Inicio</span>
         </a>
-        <a href="#network-section" class="mobile-bottom-link nav-link">
-            <span class="mobile-bottom-icon">🌐</span>
-            <span class="mobile-bottom-label">Red</span>
+        <a href="#two-doors-section" class="mobile-bottom-link nav-link">
+            <span class="mobile-bottom-icon">
+                <svg class="icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="mobile-bottom-label">Ecosistema</span>
         </a>
         <a href="#project-board-section" class="mobile-bottom-link nav-link">
-            <span class="mobile-bottom-icon">💼</span>
-            <span class="mobile-bottom-label">Proyectos</span>
+            <span class="mobile-bottom-icon">
+                <svg class="icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <span class="mobile-bottom-label">Desafíos</span>
         </a>
         <a href="#services-section" class="mobile-bottom-link nav-link">
-            <span class="mobile-bottom-icon">⚙️</span>
-            <span class="mobile-bottom-label">Servicios</span>
+            <span class="mobile-bottom-icon">
+                <svg class="icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </span>
+            <span class="mobile-bottom-label">Soluciones</span>
         </a>
         <a href="#about-section" class="mobile-bottom-link nav-link">
-            <span class="mobile-bottom-icon">👥</span>
+            <span class="mobile-bottom-icon">
+                <svg class="icon-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
             <span class="mobile-bottom-label">Nosotros</span>
         </a>
     </nav>
