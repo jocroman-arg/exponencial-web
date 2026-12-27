@@ -1,0 +1,19 @@
+[build]
+  publish = "."
+
+[context.production]
+  # Producción (rama main)
+
+[context.staging]
+  # Evita que buscadores indexen el sitio de pruebas (rama staging)
+  command = "printf 'User-agent: *\nDisallow: /\n' > robots.txt && printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _headers"
+
+[context.deploy-preview]
+  command = "printf 'User-agent: *\nDisallow: /\n' > robots.txt && printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > _headers"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

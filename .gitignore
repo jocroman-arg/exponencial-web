@@ -1,0 +1,16 @@
+# Archivos internos y de trabajo local (no subir a GitHub ni publicar en Netlify)
+scratch/
+Notas/
+Diagnóstico de Empresas Industriales y de Servicios.pdf
+
+# Generados temporalmente en builds de staging
+_headers
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+.netlify/
