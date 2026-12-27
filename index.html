@@ -4379,6 +4379,899 @@
             }
         }
 
+        /* =========================================================
+           FASE 2 — DOS PUERTAS, TABLERO, DIFERENCIALES Y PUENTE
+           ========================================================= */
+
+        /* 4. DOS PUERTAS DE ENTRADA */
+        .doors-band {
+            background: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        .doors-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .door-card-v2 {
+            border-radius: 22px;
+            padding: 38px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .door-card-v2:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Puerta Empresa: Azul Marino Oscuro + Acento Dorado */
+        .door-card-v2.door-enterprise {
+            background:
+                radial-gradient(ellipse 80% 50% at 95% 0%, rgba(200, 162, 82, 0.2) 0%, transparent 60%),
+                linear-gradient(155deg, #070d1f 0%, #101c3d 100%);
+            border: 1.5px solid rgba(227, 194, 125, 0.35);
+            color: #f8fafc;
+            box-shadow: 0 24px 48px -16px rgba(7, 13, 31, 0.42);
+        }
+
+        /* Puerta Especialista: Porcelana Clara + Estructura Azul Marino */
+        .door-card-v2.door-specialist {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%);
+            border: 1.5px solid #cbd5e1;
+            color: var(--primary);
+            box-shadow: 0 18px 36px -16px rgba(11, 19, 43, 0.1);
+        }
+
+        .door-card-v2.door-specialist::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, #3a506b 100%);
+        }
+
+        .door-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .door-pill-v2 {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            padding: 6px 13px;
+            border-radius: 999px;
+        }
+
+        .door-enterprise .door-pill-v2 {
+            background: rgba(227, 194, 125, 0.16);
+            color: var(--gold-bright);
+            border: 1px solid rgba(227, 194, 125, 0.35);
+        }
+
+        .door-specialist .door-pill-v2 {
+            background: rgba(11, 19, 43, 0.07);
+            color: var(--primary);
+            border: 1px solid rgba(11, 19, 43, 0.14);
+        }
+
+        .door-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .door-enterprise .door-icon-box {
+            background: rgba(227, 194, 125, 0.14);
+            color: var(--gold-bright);
+            border: 1px solid rgba(227, 194, 125, 0.3);
+        }
+
+        .door-specialist .door-icon-box {
+            background: var(--primary);
+            color: var(--gold-bright);
+        }
+
+        .door-title-v2 {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .door-enterprise .door-title-v2 {
+            color: #ffffff;
+        }
+
+        .door-specialist .door-title-v2 {
+            color: var(--primary);
+        }
+
+        .door-sub-v2 {
+            font-size: 0.94rem;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .door-enterprise .door-sub-v2 {
+            color: #cbd5e1;
+        }
+
+        .door-specialist .door-sub-v2 {
+            color: var(--text-muted);
+        }
+
+        .door-list-v2 {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin: 0 0 28px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .door-specialist .door-list-v2 {
+            border-top-color: #e2e8f0;
+            border-bottom-color: #e2e8f0;
+        }
+
+        .door-list-v2 li {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .door-enterprise .door-list-v2 li {
+            color: #e2e8f0;
+        }
+
+        .door-enterprise .door-list-v2 strong {
+            color: #ffffff;
+        }
+
+        .door-specialist .door-list-v2 li {
+            color: var(--text-dark);
+        }
+
+        .door-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .door-enterprise .door-check {
+            background: rgba(227, 194, 125, 0.2);
+            color: var(--gold-bright);
+        }
+
+        .door-specialist .door-check {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+        }
+
+        .door-cta-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-door-specialist {
+            background: var(--primary);
+            color: #ffffff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.96rem;
+            padding: 15px 24px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 12px 24px -8px rgba(11, 19, 43, 0.35);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-door-specialist:hover {
+            background: #162447;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px -8px rgba(11, 19, 43, 0.45);
+        }
+
+        .door-micro-note {
+            font-size: 0.8rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .door-specialist .door-micro-note {
+            color: var(--text-muted);
+        }
+
+        .door-micro-link {
+            background: none;
+            border: none;
+            color: var(--gold-bright);
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            padding: 0;
+        }
+
+        .door-micro-link:hover {
+            color: #ffffff;
+        }
+
+        /* 5. TABLERO DE DESAFÍOS ACTIVOS — FASE 2 */
+        .board-band {
+            background: var(--slate-band) !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        .board-band .board-stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin: 0 0 24px 0;
+        }
+
+        .board-band .stat-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 4px 12px rgba(11, 19, 43, 0.04);
+            text-align: left;
+        }
+
+        .board-band .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(11, 19, 43, 0.06);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .board-band .stat-icon.is-gold {
+            background: rgba(200, 162, 82, 0.14);
+            color: var(--gold-deep);
+        }
+
+        .board-band .stat-icon.is-emerald {
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+        }
+
+        .board-band .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.15;
+            display: block;
+        }
+
+        .board-band .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .board-controls-shell {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 14px rgba(11, 19, 43, 0.04);
+        }
+
+        .board-band .board-filters {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.85fr);
+            gap: 12px;
+            margin: 0;
+        }
+
+        .search-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input-wrap svg {
+            position: absolute;
+            left: 14px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .board-band .filter-input-text {
+            width: 100%;
+            padding: 11px 14px 11px 40px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+            background: #f8fafc;
+            color: var(--primary);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .board-band .filter-input-text:focus,
+        .board-band .filter-select:focus {
+            outline: none;
+            border-color: var(--gold-rich);
+            background: #ffffff;
+        }
+
+        .board-band .filter-select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-family: var(--font-body);
+            background: #f8fafc;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .board-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .board-chip {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .board-chip:hover {
+            border-color: var(--gold-rich);
+            color: var(--primary);
+            background: #ffffff;
+        }
+
+        .board-chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--gold-bright);
+        }
+
+        .board-band .project-scroll-container {
+            max-height: 680px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .board-band .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .board-band .project-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(11, 19, 43, 0.04);
+            transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        .board-band .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -12px rgba(11, 19, 43, 0.14);
+            border-color: rgba(200, 162, 82, 0.6);
+        }
+
+        .project-card-v2-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .project-cat-pill {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--primary);
+            background: rgba(11, 19, 43, 0.06);
+            padding: 5px 11px;
+            border-radius: 8px;
+        }
+
+        .project-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        .project-status-pill.is-live {
+            background: rgba(16, 185, 129, 0.12);
+            color: #047857;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .project-status-pill.is-demo {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .status-live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .board-band .project-card-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 8px 0;
+            line-height: 1.3;
+        }
+
+        .board-band .project-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.58;
+            margin: 0 0 14px 0;
+        }
+
+        /* Mini barra de ciclo de vida del desafío */
+        .project-lifecycle-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin: 12px 0 14px 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lifecycle-step {
+            font-family: var(--font-display);
+            font-size: 0.67rem;
+            font-weight: 600;
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .lifecycle-step-bar {
+            height: 3.5px;
+            border-radius: 99px;
+            background: #e2e8f0;
+        }
+
+        .lifecycle-step.is-done {
+            color: #059669;
+        }
+
+        .lifecycle-step.is-done .lifecycle-step-bar {
+            background: #10b981;
+        }
+
+        .lifecycle-step.is-current {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .lifecycle-step.is-current .lifecycle-step-bar {
+            background: var(--gold-rich);
+        }
+
+        .project-tags-v2 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .project-tag-v2 {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .project-meta-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 14px;
+            padding: 12px 0;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 16px;
+        }
+
+        .project-meta-v2 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .project-meta-v2 svg {
+            color: var(--gold-deep);
+            flex-shrink: 0;
+        }
+
+        .project-meta-v2 strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .project-card-footer-v2 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-date-v2 {
+            font-size: 0.75rem;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-project-v2 {
+            background: var(--primary);
+            color: #ffffff;
+            font-family: var(--font-display);
+            font-size: 0.83rem;
+            font-weight: 700;
+            padding: 9px 16px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-project-v2:hover {
+            background: #162447;
+            transform: translateY(-1px);
+        }
+
+        .btn-project-v2.is-demo-btn {
+            background: #f1f5f9;
+            color: var(--primary);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-project-v2.is-demo-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-project-v2.is-edit-btn {
+            background: linear-gradient(135deg, #e5c47c 0%, #c49a45 100%);
+            color: #070d1f;
+        }
+
+        .board-bottom-cta {
+            margin-top: 26px;
+            padding: 20px 26px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .board-bottom-cta-text {
+            text-align: left;
+        }
+
+        .board-bottom-cta-text strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+
+        .board-bottom-cta-text span {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+        }
+
+        /* 6. DIFERENCIALES — BANDA OSCURA INDUSTRIAL */
+        .diff-dark-band {
+            background:
+                radial-gradient(ellipse 60% 55% at 15% 20%, rgba(200, 162, 82, 0.13) 0%, transparent 65%),
+                linear-gradient(160deg, #070d1f 0%, #0d1836 58%, #132248 100%) !important;
+            color: #f8fafc;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .diff-dark-band .eyebrow-editorial {
+            background: rgba(227, 194, 125, 0.14);
+            color: var(--gold-bright);
+            border-color: rgba(227, 194, 125, 0.32);
+        }
+
+        .diff-dark-band .section-title-editorial {
+            color: #ffffff;
+        }
+
+        .diff-dark-band .section-lead-editorial {
+            color: #cbd5e1;
+        }
+
+        .diff-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .diff-card-v2 {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 18px;
+            padding: 28px 24px;
+            text-align: left;
+            backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .diff-card-v2:hover {
+            transform: translateY(-4px);
+            border-color: rgba(227, 194, 125, 0.45);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .diff-icon-v2 {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(227, 194, 125, 0.14);
+            border: 1px solid rgba(227, 194, 125, 0.28);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .diff-card-v2 h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+
+        .diff-card-v2 p {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .diff-escrow-banner {
+            margin-top: 32px;
+            padding: 22px 28px;
+            border-radius: 16px;
+            background: linear-gradient(90deg, rgba(227, 194, 125, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+            border: 1px solid rgba(227, 194, 125, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+
+        .diff-escrow-banner p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+            max-width: 740px;
+        }
+
+        .diff-escrow-banner strong {
+            color: var(--gold-bright);
+        }
+
+        /* PUENTE DIAGNÓSTICO → PUBLICAR DESAFÍO */
+        .diag-bridge-card {
+            margin: 28px 0 32px 0;
+            padding: 26px 28px;
+            border-radius: 18px;
+            background:
+                radial-gradient(ellipse 65% 80% at 95% 15%, rgba(200, 162, 82, 0.2) 0%, transparent 65%),
+                linear-gradient(145deg, #070d1f 0%, #122044 100%);
+            border: 1.5px solid rgba(227, 194, 125, 0.4);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            text-align: left;
+            box-shadow: 0 18px 36px -14px rgba(7, 13, 31, 0.35);
+        }
+
+        .diag-bridge-copy {
+            max-width: 660px;
+        }
+
+        .diag-bridge-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--gold-bright);
+            margin-bottom: 8px;
+        }
+
+        .diag-bridge-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            line-height: 1.25;
+        }
+
+        .diag-bridge-desc {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .diag-bridge-desc strong {
+            color: var(--gold-bright);
+        }
+
+        @media (max-width: 992px) {
+            .doors-grid-v2 {
+                grid-template-columns: 1fr;
+            }
+            .board-band .board-stats-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .board-band .board-filters {
+                grid-template-columns: 1fr;
+            }
+            .board-band .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .diff-grid-v2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .diag-bridge-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .door-card-v2 {
+                padding: 28px 22px;
+            }
+            .board-band .board-stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .project-meta-grid-v2 {
+                grid-template-columns: 1fr;
+            }
+            .project-lifecycle-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .diff-grid-v2 {
+                grid-template-columns: 1fr;
+            }
+            .board-bottom-cta,
+            .diff-escrow-banner {
+                padding: 18px;
+            }
+            .diag-bridge-card {
+                padding: 22px 18px;
+            }
+            .diag-bridge-card .btn-hero-primary {
+                width: 100%;
+            }
+        }
+
     </style>
 </head>
 
@@ -4757,283 +5650,255 @@
             </section>
 
             <!-- 4. DOS PUERTAS DE ENTRADA -->
-            <section id="two-doors-section" class="section-container">
-                <div class="section-header" style="text-align: center; margin-bottom: 20px;">
-                    <span class="badge-corporate" style="background-color: rgba(197, 160, 89, 0.1); color: var(--accent-gold);">Elegí tu Recorrido</span>
-                    <h2 style="font-size: 2.2rem; margin-top: 10px;">Dos Puertas de Entrada al Ecosistema</h2>
-                    <p class="results-subtitle" style="max-width: 650px; margin: 8px auto 0 auto;">
-                        Tanto si buscás resolver un desafío en tu organización como si querés poner tus capacidades profesionales al servicio de proyectos reales.
-                    </p>
-                </div>
-
-                <div class="two-doors-container">
-                    <!-- Puerta Empresa -->
-                    <div class="door-panel pyme-door">
-                        <div class="door-panel-header">
-                            <span class="door-tag" style="background: rgba(197, 160, 89, 0.15); color: #8a6a24;">Para Empresas &amp; PyMEs</span>
-                            <h3 class="door-title">¿Tenés un Desafío en tu Negocio?</h3>
-                            <p class="door-subtitle">
-                                Resolvé problemas operativos, financieros o estratégicos sin sobredimensionar tu estructura fija ni asumir riesgos de contratación a ciegas.
-                            </p>
-                        </div>
-
-                        <ul class="door-benefits-list">
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Especialistas Curados:</strong> Recibí propuestas de profesionales con experiencia probada y perfiles auditados.</div>
-                            </li>
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Propuestas Comparables:</strong> Te presentamos una terna limpia con alcance y cotización estandarizada.</div>
-                            </li>
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Pago Seguro contra Entregables:</strong> El presupuesto se libera únicamente cuando aprobás los resultados.</div>
-                            </li>
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Coordinación Exponencial:</strong> Nuestro equipo modera técnicamente el proyecto de inicio a fin.</div>
-                            </li>
-                        </ul>
-
-                        <div class="door-actions">
-                            <button type="button" class="btn-cta btn-trigger-pyme" id="btn-open-pyme" style="padding: 14px 24px; font-size: 0.95rem; width: 100%; background: var(--accent-gold); box-shadow: 0 8px 16px -2px rgba(197, 160, 89, 0.35);">
-                                🚀 Publicar mi Desafío (Sin Costo)
-                            </button>
-                        </div>
+            <section id="two-doors-section" class="section-container band-full doors-band">
+                <div class="band-inner band-section-pad">
+                    <div class="section-head-editorial">
+                        <span class="eyebrow-editorial">Elegí tu Recorrido</span>
+                        <h2 class="section-title-editorial">Dos puertas de entrada al ecosistema</h2>
+                        <p class="section-lead-editorial">
+                            Ya sea que busques resolver un desafío concreto en tu organización o quieras sumar tu experiencia a proyectos reales con respaldo institucional.
+                        </p>
                     </div>
 
-                    <!-- Puerta Consultor -->
-                    <div class="door-panel consultant-door">
-                        <div class="door-panel-header">
-                            <span class="door-tag" style="background: rgba(216, 27, 96, 0.1); color: var(--accent-fuchsia);">Para Consultores &amp; Expertos</span>
-                            <h3 class="door-title">¿Sos Consultor o Especialista?</h3>
-                            <p class="door-subtitle">
-                                Accedé a un flujo constante de demandas empresariales reales y enfocá tu energía en ejecutar soluciones sin el desgaste comercial.
-                            </p>
+                    <div class="doors-grid-v2">
+                        <!-- Puerta Empresa (Oscuro + Dorado) -->
+                        <div class="door-card-v2 door-enterprise">
+                            <div>
+                                <div class="door-top-row">
+                                    <span class="door-pill-v2">Demanda · Empresas &amp; PyMEs</span>
+                                    <div class="door-icon-box">
+                                        <svg class="icon-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+                                    </div>
+                                </div>
+
+                                <h3 class="door-title-v2">Tengo un desafío en mi empresa</h3>
+                                <p class="door-sub-v2">
+                                    Resolvé cuellos de botella operativos, financieros o estratégicos sin sumar estructura fija ni contratar a ciegas.
+                                </p>
+
+                                <ul class="door-list-v2">
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Especialistas curados:</strong> recibís propuestas de perfiles con antecedentes auditados.</div>
+                                    </li>
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Terna comparable:</strong> alcance, plazos y cotizaciones filtradas y estandarizadas por Exponencial.</div>
+                                    </li>
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Pago resguardado (Escrow):</strong> el presupuesto se libera únicamente cuando aprobás los entregables.</div>
+                                    </li>
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Coordinación de punta a punta:</strong> moderamos técnicamente el proyecto de inicio a cierre.</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="door-cta-stack">
+                                <button type="button" class="btn-hero-primary btn-trigger-pyme" id="btn-open-pyme" style="width: 100%;">
+                                    <span>Publicar mi Desafío (Sin Costo)</span>
+                                    <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <div class="door-micro-note">
+                                    ¿No sabés cómo formularlo? <button type="button" class="door-micro-link btn-trigger-diag">Hacé el diagnóstico en 3 min</button>
+                                </div>
+                            </div>
                         </div>
 
-                        <ul class="door-benefits-list">
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Proyectos con Presupuesto Real:</strong> Desafíos validados con empresas listas para contratar y ejecutar.</div>
-                            </li>
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Cero Desgaste Comercial:</strong> Exponencial capta, califica y estructura la oportunidad por vos.</div>
-                            </li>
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Cobro Seguro y Transparente:</strong> Esquema con depósito en garantía previo y solo 15% de comisión por éxito.</div>
-                            </li>
-                            <li class="door-benefit-item">
-                                <span class="door-benefit-icon">✓</span>
-                                <div><strong>Comunidad &amp; Alianzas:</strong> Posibilidad de asociarte con otros miembros de la red en proyectos complejos.</div>
-                            </li>
-                        </ul>
+                        <!-- Puerta Especialista (Porcelana + Azul Marino) -->
+                        <div class="door-card-v2 door-specialist">
+                            <div>
+                                <div class="door-top-row">
+                                    <span class="door-pill-v2">Oferta · Consultores &amp; Firmas</span>
+                                    <div class="door-icon-box">
+                                        <svg class="icon-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                    </div>
+                                </div>
 
-                        <div class="door-actions">
-                            <button type="button" class="btn-cta btn-trigger-consultor" id="btn-open-consultor" style="padding: 14px 24px; font-size: 0.95rem; width: 100%;">
-                                💼 Sumarme a la Red de Especialistas
-                            </button>
+                                <h3 class="door-title-v2">Tengo una solución como especialista</h3>
+                                <p class="door-sub-v2">
+                                    Accedé a demandas empresariales reales y calificadas para enfocar tu tiempo en ejecutar proyectos sin desgaste comercial.
+                                </p>
+
+                                <ul class="door-list-v2">
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Oportunidades validadas:</strong> desafíos reales con alcance definido y presupuesto asignado.</div>
+                                    </li>
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Cero prospección en frío:</strong> Exponencial capta, estructura y califica la necesidad por vos.</div>
+                                    </li>
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Cobro garantizado:</strong> depósito previo en garantía y solo 15% de comisión al adjudicar.</div>
+                                    </li>
+                                    <li>
+                                        <span class="door-check"><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                        <div><strong>Alianzas multidisciplinarias:</strong> integrá equipos con otros especialistas en proyectos complejos.</div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="door-cta-stack">
+                                <button type="button" class="btn-door-specialist btn-trigger-consultor" id="btn-open-consultor">
+                                    <span>Sumarme a la Red de Especialistas</span>
+                                    <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <div class="door-micro-note">
+                                    Registro gratuito · Revisión de perfil por el comité curador
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <!-- 5. TABLERO DE OPORTUNIDADES ACTIVAS -->
-            <section id="project-board-section" class="section-container project-board-section">
-                <div class="section-header" style="text-align: center; margin-bottom: 20px;">
-                    <span class="badge-corporate" style="background-color: rgba(197, 160, 89, 0.1); color: var(--accent-gold);">Mercado Activo</span>
-                    <h2 style="font-size: 2.2rem; margin-top: 10px;">Desafíos y Oportunidades en Curso</h2>
-                    <p class="results-subtitle" style="max-width: 680px; margin: 8px auto 0 auto;">
-                        Evidencia viva del ecosistema Exponencial: PyMEs y empresas que presentan desafíos reales, y especialistas de la red postulando propuestas curadas.
-                    </p>
-                </div>
+            <section id="project-board-section" class="section-container band-full board-band project-board-section">
+                <div class="band-inner band-section-pad">
+                    <div class="section-head-editorial">
+                        <span class="eyebrow-editorial">Mercado Activo</span>
+                        <h2 class="section-title-editorial">Desafíos y oportunidades en curso</h2>
+                        <p class="section-lead-editorial">
+                            Evidencia viva del sistema: empresas que publican desafíos concretos y especialistas de nuestra red presentando propuestas curadas.
+                        </p>
+                    </div>
 
-                <!-- Panel de Métricas Dinámico (Upwork/Workana Style) -->
-                <div class="board-stats-bar" id="board-stats-bar">
-                    <!-- Se inyecta dinámicamente por JS -->
-                </div>
+                    <!-- Panel de Métricas Dinámico -->
+                    <div class="board-stats-bar" id="board-stats-bar">
+                        <!-- Inyectado dinámicamente por JS -->
+                    </div>
 
-                <!-- Buscador y filtros de categorías -->
-                <div class="board-filters">
-                    <input type="text" id="project-search" class="filter-input-text"
-                        placeholder="🔍 Buscar proyectos por palabra clave (ej. taller, Scrum, Jujuy)...">
-                    <select id="project-filter-category" class="filter-select">
-                        <option value="all">Todas las especialidades</option>
-                        <option value="Excelencia Operacional">Excelencia Operacional</option>
-                        <option value="Marcos Ágiles / Scrum">Marcos Ágiles / Scrum</option>
-                        <option value="Finanzas PyME">Finanzas PyME</option>
-                        <option value="Asesoría y Consultoría Legal">Asesoría y Consultoría Legal</option>
-                        <option value="Asesoría y Consultoría Contable">Asesoría y Consultoría Contable</option>
-                        <option value="Marketing / Incrementar Ventas">Marketing / Incrementar Ventas</option>
-                        <option value="Coaching Life Personal">Coaching Life Personal</option>
-                        <option value="Coaching Ejecutivo/Organizacional">Coaching Ejecutivo/Organizacional</option>
-                    </select>
-                    <select id="project-sort" class="filter-select">
-                        <option value="recent">📅 Más recientes</option>
-                        <option value="budget-desc">💰 Mayor presupuesto</option>
-                        <option value="proposals-asc">💬 Menos postulaciones</option>
-                    </select>
-                </div>
-
-                <!-- Contenedor scrollable compacto -->
-                <div class="project-scroll-container">
-                    <div class="project-grid" id="project-list-dynamic">
-                        <!-- Proyecto 1 (Fallback - Prueba) -->
-                        <div class="project-card" data-project-id="PRJ-001" data-is-fallback="true">
-                            <div class="project-card-header">
-                                <span class="project-category-badge">Excelencia Operacional</span>
-                                <span class="project-status-badge"
-                                    style="background-color: rgba(226,232,240,0.8); color: #475569;">Proyecto de
-                                    Prueba</span>
+                    <!-- Controles de Búsqueda + Filtros + Chips -->
+                    <div class="board-controls-shell">
+                        <div class="board-filters">
+                            <div class="search-input-wrap">
+                                <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" id="project-search" class="filter-input-text"
+                                    placeholder="Buscar por palabra clave, especialidad o ciudad (ej. 5S, Scrum, Jujuy)...">
                             </div>
-                            <h3 class="project-card-title">Optimización de Lay-out y Metodología 5S</h3>
-                            <p class="project-card-desc">
-                                Necesitamos rediseñar la distribución del taller de maquinado y ensamble para eliminar
-                                cuellos de botella e implementar la filosofía 5S. Buscamos reducir un 15% los tiempos de
-                                traslado de materiales.
-                            </p>
-                            <div class="project-card-meta">
-                                <div class="project-meta-item">
-                                    📍 <strong>Ubicación:</strong> Palpalá, Jujuy
-                                </div>
-                                <div class="project-meta-item">
-                                    💰 <strong>Presupuesto:</strong> $250.000 - $450.000 ARS
-                                </div>
-                                <div class="project-meta-item">
-                                    💬 <strong>Propuestas:</strong> 3 activas
-                                </div>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="btn-cta btn-apply-project"
-                                    style="padding: 10px 20px; font-size: 0.85rem;"
-                                    data-project-title="Optimización de Lay-out y Metodología 5S"
-                                    data-project-id="PRJ-001" data-project-min="250000" data-project-max="450000">
-                                    Ver Detalles (Demostración)
-                                </button>
-                            </div>
+                            <select id="project-filter-category" class="filter-select" aria-label="Filtrar por especialidad">
+                                <option value="all">Todas las especialidades</option>
+                                <option value="Excelencia Operacional">Excelencia Operacional</option>
+                                <option value="Marcos Ágiles / Scrum">Marcos Ágiles / Scrum</option>
+                                <option value="Finanzas PyME">Finanzas PyME</option>
+                                <option value="Asesoría y Consultoría Legal">Asesoría y Consultoría Legal</option>
+                                <option value="Asesoría y Consultoría Contable">Asesoría y Consultoría Contable</option>
+                                <option value="Marketing / Incrementar Ventas">Marketing / Incrementar Ventas</option>
+                                <option value="Coaching Life Personal">Coaching Life Personal</option>
+                                <option value="Coaching Ejecutivo/Organizacional">Coaching Ejecutivo/Organizacional</option>
+                            </select>
+                            <select id="project-sort" class="filter-select" aria-label="Ordenar oportunidades">
+                                <option value="recent">Más recientes</option>
+                                <option value="budget-desc">Mayor presupuesto</option>
+                                <option value="proposals-asc">Menos postulaciones</option>
+                            </select>
                         </div>
 
-                        <!-- Proyecto 2 (Fallback - Prueba) -->
-                        <div class="project-card" data-project-id="PRJ-002" data-is-fallback="true">
-                            <div class="project-card-header">
-                                <span class="project-category-badge">Marcos Ágiles / Scrum</span>
-                                <span class="project-status-badge"
-                                    style="background-color: rgba(226,232,240,0.8); color: #475569;">Proyecto de
-                                    Prueba</span>
-                            </div>
-                            <h3 class="project-card-title">Implementación de Scrum en Equipo Comercial</h3>
-                            <p class="project-card-desc">
-                                Buscamos un consultor ágil que capacite a nuestro equipo de ventas e implemente
-                                ceremonias de Scrum semanales para mejorar la coordinación de rutas y la velocidad de
-                                respuesta.
-                            </p>
-                            <div class="project-card-meta">
-                                <div class="project-meta-item">
-                                    📍 <strong>Ubicación:</strong> San Salvador de Jujuy, Jujuy
-                                </div>
-                                <div class="project-meta-item">
-                                    💰 <strong>Presupuesto:</strong> $180.000 - $320.000 ARS
-                                </div>
-                                <div class="project-meta-item">
-                                    💬 <strong>Propuestas:</strong> 2 activas
-                                </div>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="btn-cta btn-apply-project"
-                                    style="padding: 10px 20px; font-size: 0.85rem;"
-                                    data-project-title="Implementación de Scrum en Equipo Comercial"
-                                    data-project-id="PRJ-002" data-project-min="180000" data-project-max="320000">
-                                    Ver Detalles (Demostración)
-                                </button>
-                            </div>
+                        <div class="board-chips-row" id="board-category-chips" role="group" aria-label="Filtros rápidos de especialidad">
+                            <button type="button" class="board-chip active" data-category="all">Todas</button>
+                            <button type="button" class="board-chip" data-category="Excelencia Operacional">Operaciones &amp; 5S</button>
+                            <button type="button" class="board-chip" data-category="Finanzas PyME">Finanzas PyME</button>
+                            <button type="button" class="board-chip" data-category="Marcos Ágiles / Scrum">Agilidad &amp; Scrum</button>
+                            <button type="button" class="board-chip" data-category="Marketing / Incrementar Ventas">Ventas &amp; Marketing</button>
+                            <button type="button" class="board-chip" data-category="Coaching Ejecutivo/Organizacional">Liderazgo &amp; Coaching</button>
+                            <button type="button" class="board-chip" data-category="Asesoría y Consultoría Legal">Legal</button>
+                            <button type="button" class="board-chip" data-category="Asesoría y Consultoría Contable">Contable</button>
                         </div>
+                    </div>
 
-                        <!-- Proyecto 3 (Fallback - Prueba) -->
-                        <div class="project-card" data-project-id="PRJ-003" data-is-fallback="true">
-                            <div class="project-card-header">
-                                <span class="project-category-badge">Finanzas PyME</span>
-                                <span class="project-status-badge"
-                                    style="background-color: rgba(226,232,240,0.8); color: #475569;">Proyecto de
-                                    Prueba</span>
-                            </div>
-                            <h3 class="project-card-title">Planificación Financiera y Control de Costos</h3>
-                            <p class="project-card-desc">
-                                Necesitamos estructurar un flujo de caja proyectado a 6 meses y definir el punto de
-                                equilibrio operativo para tres nuevas sucursales. Requerimos experiencia en finanzas
-                                PyME.
-                            </p>
-                            <div class="project-card-meta">
-                                <div class="project-meta-item">
-                                    📍 <strong>Ubicación:</strong> San Pedro de Jujuy, Jujuy
-                                </div>
-                                <div class="project-meta-item">
-                                    💰 <strong>Presupuesto:</strong> $300.000 - $550.000 ARS
-                                </div>
-                                <div class="project-meta-item">
-                                    💬 <strong>Propuestas:</strong> 5 activas
-                                </div>
-                            </div>
-                            <div class="project-actions">
-                                <button type="button" class="btn-cta btn-apply-project"
-                                    style="padding: 10px 20px; font-size: 0.85rem;"
-                                    data-project-title="Planificación Financiera y Control de Costos"
-                                    data-project-id="PRJ-003" data-project-min="300000" data-project-max="550000">
-                                    Ver Detalles (Demostración)
-                                </button>
-                            </div>
+                    <!-- Contenedor scrollable de proyectos -->
+                    <div class="project-scroll-container">
+                        <div class="project-grid" id="project-list-dynamic">
+                            <!-- Inyectado dinámicamente por JS (reales de Google Sheets + casos demostración) -->
                         </div>
+                    </div>
+
+                    <div class="board-bottom-cta">
+                        <div class="board-bottom-cta-text">
+                            <strong>¿Tu empresa enfrenta un desafío similar?</strong>
+                            <span>Publicalo de forma confidencial y sin costo; en 24–48 hs validamos el alcance y convocamos a la red.</span>
+                        </div>
+                        <button type="button" class="btn-hero-primary btn-trigger-pyme">
+                            <span>Publicar mi Desafío</span>
+                            <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
                     </div>
                 </div>
             </section>
 
-            <!-- 6. QUÉ HACE DIFERENTE A EXPONENCIAL -->
-            <section id="different-section" class="section-container">
-                <div class="section-header" style="text-align: center; margin-bottom: 20px;">
-                    <span class="badge-corporate" style="background-color: rgba(58, 80, 107, 0.1); color: var(--primary);">Nuestros Pilares</span>
-                    <h2 style="font-size: 2.2rem; margin-top: 10px;">¿Por Qué Exponencial y No un Simple Directorio?</h2>
-                    <p class="results-subtitle" style="max-width: 650px; margin: 8px auto 0 auto;">
-                        El valor real no está en listar contactos, sino en estructurar proyectos, garantizar idoneidad técnica y custodiar los resultados.
-                    </p>
-                </div>
-
-                <div class="diff-grid">
-                    <div class="diff-card">
-                        <div class="diff-icon">🎯</div>
-                        <h3 class="diff-title">Traducción del Problema</h3>
-                        <p class="diff-desc">Las PyMEs no siempre saben qué especialista necesitan. Diagnosticamos el problema de fondo y formulamos un desafío con métricas claras.</p>
+            <!-- 6. QUÉ HACE DIFERENTE A EXPONENCIAL (BANDA OSCURA INDUSTRIAL) -->
+            <section id="different-section" class="section-container band-full diff-dark-band">
+                <div class="band-inner band-section-pad">
+                    <div class="section-head-editorial">
+                        <span class="eyebrow-editorial">Valor Diferencial</span>
+                        <h2 class="section-title-editorial">¿Por qué Exponencial y no un simple directorio?</h2>
+                        <p class="section-lead-editorial">
+                            El valor real no está en listar contactos, sino en traducir problemas en proyectos claros, curar especialistas y custodiar cada etapa hasta el resultado.
+                        </p>
                     </div>
 
-                    <div class="diff-card">
-                        <div class="diff-icon">🛡️</div>
-                        <h3 class="diff-title">Curaduría Rigurosa</h3>
-                        <p class="diff-desc">No admitimos postulaciones abiertas sin revisión. Cada consultor es auditado por su experiencia real, formación y referencias verificadas.</p>
+                    <div class="diff-grid-v2">
+                        <div class="diff-card-v2">
+                            <div class="diff-icon-v2">
+                                <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                            </div>
+                            <h3>Traducción del Problema</h3>
+                            <p>Las empresas no siempre saben qué servicio contratar. Ayudamos a diagnosticar la causa raíz y formular un desafío con entregables medibles.</p>
+                        </div>
+
+                        <div class="diff-card-v2">
+                            <div class="diff-icon-v2">
+                                <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </div>
+                            <h3>Curaduría Rigurosa</h3>
+                            <p>No habilitamos postulaciones masivas sin filtro. Auditamos antecedentes, metodología y pertinencia técnica antes de presentarte una terna.</p>
+                        </div>
+
+                        <div class="diff-card-v2">
+                            <div class="diff-icon-v2">
+                                <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </div>
+                            <h3>Garantía &amp; Arbitraje (Escrow)</h3>
+                            <p>La empresa paga contra resultados aprobados y el especialista trabaja con sus honorarios resguardados desde el primer día.</p>
+                        </div>
+
+                        <div class="diff-card-v2">
+                            <div class="diff-icon-v2">
+                                <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <h3>Red Multidisciplinaria</h3>
+                            <p>Cubrimos desde operaciones industriales y mejora continua hasta finanzas, agilidad, liderazgo y verticales clave como minería.</p>
+                        </div>
+
+                        <div class="diff-card-v2">
+                            <div class="diff-icon-v2">
+                                <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                            </div>
+                            <h3>Incentivos Alineados (15%)</h3>
+                            <p>Solo percibimos nuestra comisión de intermediación cuando el proyecto se adjudica y avanza con respaldo real. Crecemos con el resultado.</p>
+                        </div>
+
+                        <div class="diff-card-v2">
+                            <div class="diff-icon-v2">
+                                <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <h3>Acompañamiento en Terreno</h3>
+                            <p>Nuestros socios fundadores aportan experiencia directa en planta y gestión PyME del NOA para moderar técnicamente cada avance.</p>
+                        </div>
                     </div>
 
-                    <div class="diff-card">
-                        <div class="diff-icon">⚖️</div>
-                        <h3 class="diff-title">Arbitraje &amp; Seguridad (Escrow)</h3>
-                        <p class="diff-desc">Garantizamos que la empresa pague únicamente por lo recibido satisfactoriamente y que el consultor tenga sus honorarios resguardados.</p>
-                    </div>
-
-                    <div class="diff-card">
-                        <div class="diff-icon">🌐</div>
-                        <h3 class="diff-title">Red Multidisciplinaria</h3>
-                        <p class="diff-desc">Cubrimos desde ingeniería industrial y mejora continua hasta finanzas, coaching, agilidad y normativas específicas del sector productivo.</p>
-                    </div>
-
-                    <div class="diff-card">
-                        <div class="diff-icon">📈</div>
-                        <h3 class="diff-title">Incentivos Alineados (15%)</h3>
-                        <p class="diff-desc">Cobramos nuestra comisión de intermediación solo cuando el proyecto es asignado y avanza exitosamente. Crecemos con tu resultado.</p>
-                    </div>
-
-                    <div class="diff-card">
-                        <div class="diff-icon">🤝</div>
-                        <h3 class="diff-title">Acompañamiento en el Terreno</h3>
-                        <p class="diff-desc">Nuestros socios fundadores cuentan con décadas en operaciones y gestión PyME para mediar técnicamente ante cualquier desviación.</p>
+                    <div class="diff-escrow-banner">
+                        <p>
+                            <strong>Transparencia total en el modelo:</strong> publicar desafíos no tiene costo y sumarse a la red es gratuito. Exponencial cobra un <strong>15% de comisión por proyecto adjudicado</strong> por curaduría técnica, custodia de fondos y coordinación.
+                        </p>
+                        <button type="button" class="btn-hero-secondary btn-trigger-pyme" style="white-space: nowrap;">
+                            <span>Consultar o Publicar</span>
+                            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -5524,6 +6389,24 @@
                         <!-- Generado dinámicamente por JavaScript -->
                     </svg>
                 </div>
+            </div>
+
+            <!-- PUENTE DIAGNÓSTICO → PUBLICAR DESAFÍO -->
+            <div class="diag-bridge-card" id="diag-bridge-card">
+                <div class="diag-bridge-copy">
+                    <span class="diag-bridge-eyebrow">
+                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        Siguiente Paso Recomendado
+                    </span>
+                    <h3 class="diag-bridge-title">Transformá este diagnóstico en un desafío concreto</h3>
+                    <p class="diag-bridge-desc">
+                        Detectamos mayor oportunidad de mejora en <strong id="diag-bridge-focus">Operaciones y Gestión</strong>. Podés registrar este resultado como un desafío sin costo para recibir una terna curada de especialistas.
+                    </p>
+                </div>
+                <button type="button" class="btn-hero-primary" id="btn-diag-to-challenge" style="white-space: nowrap;">
+                    <span>Publicar como Desafío</span>
+                    <svg class="icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
             </div>
 
             <!-- 4. CAPTURA DE LEADS Y DIAGNÓSTICO COMPLETO -->
@@ -6365,30 +7248,38 @@
 
                 statsBar.innerHTML = `
                     <div class="stat-card">
-                        <div class="stat-icon">📁</div>
+                        <div class="stat-icon">
+                            <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
                         <div class="stat-info">
                             <span class="stat-value">${count}</span>
-                            <span class="stat-label">Desafíos Activos</span>
+                            <span class="stat-label">Desafíos en Tablero</span>
                         </div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon">💰</div>
+                        <div class="stat-icon is-gold">
+                            <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
                         <div class="stat-info">
                             <span class="stat-value">${formattedAvg}</span>
-                            <span class="stat-label">Inversión Promedio</span>
+                            <span class="stat-label">Presupuesto Promedio</span>
                         </div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon">💬</div>
+                        <div class="stat-icon">
+                            <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
                         <div class="stat-info">
                             <span class="stat-value">${totalProposals}</span>
-                            <span class="stat-label">Propuestas Enviadas</span>
+                            <span class="stat-label">Propuestas Recibidas</span>
                         </div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon">🛡️</div>
+                        <div class="stat-icon is-emerald">
+                            <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
                         <div class="stat-info">
-                            <span class="stat-value" style="color: var(--accent-fuchsia);">100% Seguro</span>
+                            <span class="stat-value" style="color: #047857;">Escrow 100%</span>
                             <span class="stat-label">Garantía de Pago</span>
                         </div>
                     </div>
@@ -6404,7 +7295,7 @@
                 updateBoardMetrics(projectsToRender);
 
                 if (projectsToRender.length === 0) {
-                    projectListDynamic.innerHTML = `<div class="no-projects-message">No se encontraron proyectos activos que coincidan con la búsqueda.</div>`;
+                    projectListDynamic.innerHTML = `<div class="no-projects-message">No se encontraron desafíos que coincidan con los filtros seleccionados.</div>`;
                     return;
                 }
 
@@ -6449,77 +7340,107 @@
                         maxVal = 1200000;
                     }
 
-                    const badgeBg = isDemo ? 'rgba(226,232,240,0.8)' : 'rgba(197, 160, 89, 0.1)';
-                    const badgeColor = isDemo ? '#475569' : 'var(--accent-gold)';
-                    const statusText = isDemo ? 'Proyecto de Prueba' : 'Buscando Consultor';
+                    const statusBadgeHtml = isDemo
+                        ? `<span class="project-status-pill is-demo">Caso Demostración</span>`
+                        : `<span class="project-status-pill is-live"><span class="status-live-dot"></span>Oportunidad Activa</span>`;
 
-                    // Si el usuario del navegador es el dueño, mostramos "Editar mi Desafío"
+                    // Etapa actual del ciclo de vida (Anexo §5)
+                    const inCuration = proposalsCount >= 3;
+                    const lifecycleHtml = `
+                        <div class="project-lifecycle-bar" aria-label="Etapa del desafío">
+                            <div class="lifecycle-step is-done">
+                                <span class="lifecycle-step-bar"></span>
+                                <span>Validado</span>
+                            </div>
+                            <div class="lifecycle-step ${inCuration ? 'is-done' : 'is-current'}">
+                                <span class="lifecycle-step-bar"></span>
+                                <span>Convocatoria</span>
+                            </div>
+                            <div class="lifecycle-step ${inCuration ? 'is-current' : ''}">
+                                <span class="lifecycle-step-bar"></span>
+                                <span>Curaduría</span>
+                            </div>
+                            <div class="lifecycle-step">
+                                <span class="lifecycle-step-bar"></span>
+                                <span>Ejecución</span>
+                            </div>
+                        </div>
+                    `;
+
+                    // Botón de acción según dueño / demo / real
                     let actionButtonHtml = '';
                     if (isOwner && !isDemo) {
                         actionButtonHtml = `
-                            <button type="button" class="btn-cta btn-edit-pyme-board" style="padding: 10px 15px; font-size: 0.85rem; background-color: var(--accent-gold); box-shadow: none;"
-                                    data-project-id="${id}" 
-                                    data-project-title="${title}" 
+                            <button type="button" class="btn-project-v2 is-edit-btn btn-edit-pyme-board"
+                                    data-project-id="${id}"
+                                    data-project-title="${title}"
                                     data-project-location="${location}"
                                     data-project-budget="${budgetText}"
                                     data-project-category="${category}"
                                     data-project-desc="${desc}">
-                                Editar mi Desafío ✏️
+                                <span>Editar mi Desafío</span>
+                                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                             </button>
                         `;
                     } else {
                         actionButtonHtml = `
-                            <button type="button" class="btn-cta btn-apply-project" style="padding: 10px 20px; font-size: 0.85rem;" 
-                                    data-project-title="${title}" 
-                                    data-project-id="${id}" 
-                                    data-project-min="${minVal}" 
+                            <button type="button" class="btn-project-v2 ${isDemo ? 'is-demo-btn' : ''} btn-apply-project"
+                                    data-project-title="${title}"
+                                    data-project-id="${id}"
+                                    data-project-min="${minVal}"
                                     data-project-max="${maxVal}"
                                     data-project-budget-text="${budgetText}"
                                     data-is-demo="${isDemo}">
-                                ${isDemo ? 'Ver Detalles (Demostración)' : 'Enviar Propuesta'}
+                                <span>${isDemo ? 'Ver Ejemplo' : 'Enviar Propuesta'}</span>
+                                <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </button>
                         `;
                     }
 
-                    // Renderizar tags de habilidades
+                    // Tags de habilidades
                     const tagsHtml = getProjectTags(category)
-                        .map(tag => `<span style="font-size: 0.72rem; font-weight: 600; background: var(--bg-light); border: 1px solid var(--border-color); color: var(--primary-light); padding: 3px 10px; border-radius: 20px; margin-right: 6px; margin-bottom: 6px; display: inline-block;">#${tag}</span>`)
+                        .map(tag => `<span class="project-tag-v2">#${tag}</span>`)
                         .join('');
 
                     const cardHtml = `
                         <div class="project-card" data-project-id="${id}">
-                            <div class="project-card-header">
-                                <span class="project-category-badge">${category}</span>
-                                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                                    <span class="project-date-badge" title="Fecha en que se aprobó la publicación de este desafío">
-                                        📅 Aprobado: ${formattedDate.exact} (${formattedDate.relative})
-                                    </span>
-                                    <span class="project-status-badge" style="background-color: ${badgeBg}; color: ${badgeColor};">${statusText}</span>
+                            <div>
+                                <div class="project-card-v2-top">
+                                    <span class="project-cat-pill">${category}</span>
+                                    ${statusBadgeHtml}
                                 </div>
-                            </div>
-                            <h3 class="project-card-title">${title}</h3>
-                            <p class="project-card-desc">${desc}</p>
-                            
-                            <div class="project-tags-container" style="margin-top: 5px;">
-                                ${tagsHtml}
+                                <h3 class="project-card-title">${title}</h3>
+                                <p class="project-card-desc">${desc}</p>
+                                ${lifecycleHtml}
+                                <div class="project-tags-v2">${tagsHtml}</div>
                             </div>
 
-                            <div class="project-card-meta" style="margin-top: 10px; padding-top: 12px;">
-                                <div class="project-meta-item">
-                                    📍 <strong>Ubicación:</strong> ${location}
+                            <div>
+                                <div class="project-meta-grid-v2">
+                                    <div class="project-meta-v2">
+                                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span><strong>${location}</strong></span>
+                                    </div>
+                                    <div class="project-meta-v2">
+                                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                        <span><strong>${budgetText}</strong></span>
+                                    </div>
+                                    <div class="project-meta-v2">
+                                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>${durationText}</span>
+                                    </div>
+                                    <div class="project-meta-v2">
+                                        <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                        <span>${proposalsCount} propuestas</span>
+                                    </div>
                                 </div>
-                                <div class="project-meta-item">
-                                    💰 <strong>Presupuesto:</strong> ${budgetText}
+                                <div class="project-card-footer-v2">
+                                    <span class="project-date-v2" title="Fecha de aprobación">
+                                        <svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                        ${formattedDate.relative}
+                                    </span>
+                                    ${actionButtonHtml}
                                 </div>
-                                <div class="project-meta-item">
-                                    ⏱️ <strong>Duración:</strong> ${durationText}
-                                </div>
-                                <div class="project-meta-item">
-                                    💬 <strong>Propuestas:</strong> ${proposalsCount} activas
-                                </div>
-                            </div>
-                            <div class="project-actions">
-                                ${actionButtonHtml}
                             </div>
                         </div>
                     `;
@@ -6604,9 +7525,30 @@
             }
 
             if (projectSearch) projectSearch.addEventListener('input', filterProjects);
-            if (projectFilterCategory) projectFilterCategory.addEventListener('change', filterProjects);
+            if (projectFilterCategory) {
+                projectFilterCategory.addEventListener('change', () => {
+                    syncBoardChips(projectFilterCategory.value);
+                    filterProjects();
+                });
+            }
             const projectSort = document.getElementById('project-sort');
             if (projectSort) projectSort.addEventListener('change', filterProjects);
+
+            // Sincronización bidireccional de chips rápidos con el selector de especialidad
+            const boardChips = document.querySelectorAll('#board-category-chips .board-chip');
+            function syncBoardChips(selectedCat) {
+                boardChips.forEach(chip => {
+                    chip.classList.toggle('active', chip.getAttribute('data-category') === selectedCat);
+                });
+            }
+            boardChips.forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const cat = chip.getAttribute('data-category') || 'all';
+                    if (projectFilterCategory) projectFilterCategory.value = cat;
+                    syncBoardChips(cat);
+                    filterProjects();
+                });
+            });
 
             // Escuchar clics usando event delegation en el grid dinámico
             if (projectListDynamic) {
@@ -7538,7 +8480,80 @@
 
                 statusTitle.textContent = statusLabel;
                 statusDesc.textContent = descriptionText;
+
+                // Actualizar puente Diagnóstico → Publicar Desafío con el pilar prioritario detectado
+                const pillars = [
+                    { name: "Dirección y Agilidad", score: scores.catA, challenge: "Agilidad / Metodología Scrum" },
+                    { name: "Producción y Procesos", score: scores.catB, challenge: "Optimizar Procesos" },
+                    { name: "Talento y Liderazgo", score: scores.catC, challenge: "Coaching Ejecutivo/Organizacional" },
+                    { name: "Ventas y Estrategia Comercial", score: scores.catD, challenge: "Marketing / Incrementar Ventas" },
+                    { name: "Finanzas y Control de Costos", score: scores.catE, challenge: "Finanzas y Presupuestos" }
+                ].sort((a, b) => a.score - b.score);
+
+                const topPriority = pillars[0];
+                const diagBridgeFocus = document.getElementById('diag-bridge-focus');
+                if (diagBridgeFocus && topPriority) {
+                    diagBridgeFocus.textContent = `${topPriority.name} (${topPriority.score.toFixed(1)}/5)`;
+                }
+
+                window.__exponencialLastDiag = {
+                    scoreText: hasSubmittedLead ? `${scores.totalScore}/100 pts` : `${scores.initialScore}/25 pts`,
+                    statusLabel,
+                    topPriority,
+                    secondPriority: pillars[1]
+                };
             }
+
+            // Botón puente desde Resultados del Diagnóstico → Modal Publicar Desafío precargado
+            const btnDiagToChallenge = document.getElementById('btn-diag-to-challenge');
+            if (btnDiagToChallenge) {
+                btnDiagToChallenge.addEventListener('click', () => {
+                    const diag = window.__exponencialLastDiag;
+                    if (modalPyme) {
+                        modalPyme.classList.add('active');
+                        document.body.classList.add('no-scroll');
+                    }
+
+                    // Precargar datos personales si ya los completó en el formulario del diagnóstico
+                    const lName = document.getElementById('lead-name');
+                    const lEmail = document.getElementById('lead-email');
+                    const lComp = document.getElementById('lead-company');
+                    const pContact = document.getElementById('pyme-contact');
+                    const pEmail = document.getElementById('pyme-email');
+                    const pComp = document.getElementById('pyme-company');
+                    const pDesc = document.getElementById('pyme-desc');
+
+                    if (lName && lName.value && pContact && !pContact.value) pContact.value = lName.value.trim();
+                    if (lEmail && lEmail.value && pEmail && !pEmail.value) pEmail.value = lEmail.value.trim();
+                    if (lComp && lComp.value && pComp && !pComp.value) pComp.value = lComp.value.trim();
+
+                    if (diag) {
+                        // Seleccionar automáticamente el desafío correspondiente al pilar con menor puntaje
+                        const checkboxes = document.querySelectorAll('input[name="pyme-challenges"]');
+                        checkboxes.forEach(cb => {
+                            if (diag.topPriority && cb.value === diag.topPriority.challenge) {
+                                cb.checked = true;
+                            }
+                        });
+
+                        if (pDesc) {
+                            const secNote = diag.secondPriority ? ` y ${diag.secondPriority.name} (${diag.secondPriority.score.toFixed(1)}/5)` : '';
+                            pDesc.value = `Origen: Diagnóstico Exponencial (${diag.scoreText} · ${diag.statusLabel}). Prioridad principal detectada: ${diag.topPriority.name} (${diag.topPriority.score.toFixed(1)}/5)${secNote}. Buscamos estructurar un proyecto con especialistas para mejorar este frente.`;
+                        }
+                    }
+                });
+            }
+
+            // Botones secundarios para iniciar el diagnóstico desde cualquier sección (ej. Dos Puertas)
+            document.querySelectorAll('.btn-trigger-diag').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (typeof startQuiz === 'function') {
+                        startQuiz();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
 
             // --- RENDERIZADO DE GRÁFICO RADAR DINÁMICO (SVG) ---
 
@@ -8201,6 +9216,7 @@
                             <label class="form-label-network" for="pyme-sector">Sector / Rubro de Actividad *</label>
                             <select id="pyme-sector" class="form-select-network" required>
                                 <option value="" disabled selected>Selecciona un rubro</option>
+                                <option value="Minería / Proveedores Mineros">Minería / Proveedores Mineros</option>
                                 <option value="Industrial / Manufactura">Industrial / Manufactura</option>
                                 <option value="Servicios profesionales / técnicos">Servicios profesionales / técnicos
                                 </option>
